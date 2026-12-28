@@ -4,7 +4,7 @@ import Card from "../Card/Card";
 import Carousel from "../Carousel/Carousel";
 import styles from "./Section.module.css";
 
-function Section({ title, data, type = "album", filterSource }) {
+function Section({ title, data, type = "album", filterSource, onSelectSong }) {
   const [carouselToggle, setCarouselToggle] = useState(true);
   const [filters, setFilters] = useState([{ key: "all", label: "All" }]);
   const [selectedFilterIndex, setSelectedFilterIndex] = useState(0);
@@ -80,13 +80,20 @@ function Section({ title, data, type = "album", filterSource }) {
           {!carouselToggle ? (
             <div className={styles.grid}>
               {filteredData.map((item) => (
-                <Card key={item.id} data={item} type={type} />
+                <Card
+                  key={item.id}
+                  data={item}
+                  type={type}
+                  onSelectSong={onSelectSong}
+                />
               ))}
             </div>
           ) : (
             <Carousel
               data={filteredData}
-              renderComponent={(item) => <Card data={item} type={type} />}
+              renderComponent={(item) => (
+                <Card data={item} type={type} onSelectSong={onSelectSong} />
+              )}
             />
           )}
         </div>

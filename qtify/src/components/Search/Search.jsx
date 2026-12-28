@@ -36,6 +36,8 @@ const Listbox = styled("ul")(({ theme }) => ({
 }));
 
 function Search({ searchData, placeholder }) {
+  const navigate = useNavigate();
+
   const {
     getRootProps,
     value,
@@ -47,9 +49,12 @@ function Search({ searchData, placeholder }) {
     id: "use-autocomplete-demo",
     options: searchData || [],
     getOptionLabel: (option) => option?.title || "",
+    onChange: (event, newValue) => {
+      if (newValue?.slug) {
+        navigate(`/album/${newValue.slug}`);
+      }
+    },
   });
-
-  const navigate = useNavigate();
 
   const onSubmit = (e, currentValue) => {
     e.preventDefault();

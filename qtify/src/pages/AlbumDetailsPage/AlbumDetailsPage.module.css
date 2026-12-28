@@ -1,0 +1,140 @@
+.container {
+  padding: 24px 48px 40px;
+  text-align: left;
+  color: var(--color-white);
+}
+
+.loading {
+  padding: 60px;
+  color: var(--color-white);
+}
+
+.backButton {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-white);
+  background: transparent;
+  color: var(--color-white);
+  font-size: 20px;
+  cursor: pointer;
+  margin-bottom: 24px;
+}
+
+.heroRow {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+
+.albumCover {
+  width: 288px;
+  height: 329px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.albumInfo {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.albumTitle {
+  font-size: 40px;
+  font-weight: 600;
+}
+
+.albumDescription {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.albumStats {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.shuffleBtn {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.libraryBtn {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.paginationWrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+
+.tableWrapper {
+  margin-top: 20px;
+}
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr;
+  padding: 12px 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.songRow {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+}
+
+.songRow:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.songTitleCell {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.songThumb {
+  width: 59px;
+  height: 64px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.artistCell {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.durationCol {
+  text-align: right;
+}
