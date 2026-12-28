@@ -2,8 +2,10 @@ import React from "react";
 import { Chip, Tooltip } from "@mui/material";
 import styles from "./Card.module.css";
 
-function Card({ data }) {
-  const { image, follows, title, songs } = data;
+function Card({ data, type = "album" }) {
+  const { image, follows, likes, title, songs } = data;
+  const chipLabel =
+    type === "song" ? `${likes} Likes` : `${follows} Follows`;
 
   const cardContent = (
     <div className={styles.wrapper}>
@@ -11,7 +13,7 @@ function Card({ data }) {
         <img src={image} alt={title} className={styles.image} loading="lazy" />
         <div className={styles.banner}>
           <Chip
-            label={`${follows} Follows`}
+            label={chipLabel}
             size="small"
             className={styles.chip}
           />
@@ -23,7 +25,7 @@ function Card({ data }) {
     </div>
   );
 
-  if (songs && songs.length >= 0) {
+  if (type === "album" && songs && songs.length >= 0) {
     return (
       <Tooltip title={`${songs.length} songs`} placement="top" arrow>
         {cardContent}
