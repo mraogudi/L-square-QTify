@@ -1,0 +1,49 @@
+.wrapper {
+  width: 160px;
+}
+
+.card {
+  position: relative;
+  width: 160px;
+  height: 205px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+}
+
+.image {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
+.banner {
+  height: 35px;
+  padding: 6px 8px;
+  background-color: var(--color-white);
+  display: flex;
+  align-items: center;
+}
+
+.chip {
+  background-color: var(--color-black) !important;
+  color: var(--color-white) !important;
+  font-family: "Poppins", sans-serif !important;
+  font-size: 10px !important;
+  height: 23px !important;
+  border-radius: 10px !important;
+}
+
+.titleWrapper {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-white);
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

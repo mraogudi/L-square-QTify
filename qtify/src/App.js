@@ -1,23 +1,33 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect, useState } from "react";
+import "./App.css";
+import Navbar from "./components/Navbar/Navbar";
+import Hero from "./components/Hero/Hero";
+import Section from "./components/Section/Section";
+import { fetchTopAlbums, fetchNewAlbums } from "./api/api";
 
 function App() {
+  const [topAlbums, setTopAlbums] = useState([]);
+  const [newAlbums, setNewAlbums] = useState([]);
+
+  useEffect(() => {
+    const loadAlbums = async () => {
+      const [topData, newData] = await Promise.all([
+        fetchTopAlbums(),
+        fetchNewAlbums(),
+      ]);
+      setTopAlbums(topData);
+      setNewAlbums(newData);
+    };
+
+    loadAlbums();
+  }, []);
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Navbar searchData={[...topAlbums, ...newAlbums]} />
+      <Hero />
+      <Section title="Top Albums" data={topAlbums} />
+      <Section title="New Albums" data={newAlbums} />
     </div>
   );
 }

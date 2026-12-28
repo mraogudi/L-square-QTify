@@ -1,0 +1,11 @@
+.button {
+  background-color: var(--color-black);
+  color: var(--color-primary);
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--color-primary);
+  cursor: pointer;
+}
